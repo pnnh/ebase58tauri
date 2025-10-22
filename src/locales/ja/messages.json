@@ -1,0 +1,41 @@
+{
+  "AppName": {
+    "message": "eBase58 - Base58エンコードおよびデコードツール"
+  },
+  "AppShortName": {
+    "message": "eBase58"
+  },
+  "AppDescription": {
+    "message": "Base58エンコードツールは、文字列をBase58エンコード形式に変換できます。これは主にブロックチェーンアドレスやその他のシナリオで使用されます。"
+  },
+  "AppLongDescription": {
+    "message": "eBase58ツールは、文字列をBase58エンコード形式に変換したり、Base58エンコードされた文字列を元の内容に復元したりできます。これは通常、ブロックチェーンアドレスなどのシナリオで使用され、さまざまなBase58エンコードスタイルをサポートしています。Base58は、複雑な文字列をエンコードするためにも使用でき、生成された結果の文字列には紛らわしい文字が含まれておらず、人間が読みやすく、URLパラメータとしてネットワーク伝送に便利です。"
+  },
+  "ConvertButton": {
+    "message": "Base58に変換"
+  },
+  "ClearButton": {
+    "message": "内容をクリア"
+  },
+  "CopyButton": {
+    "message": "内容をコピー"
+  },
+  "ConvertFailed": {
+    "message": "変換に失敗しました"
+  },
+  "InputPlaceholder": {
+    "message": "テキストを入力してください"
+  },
+  "AutoTheme": {
+    "message": "自動"
+  },
+  "LightTheme": {
+    "message": "ライト"
+  },
+  "DarkTheme": {
+    "message": "ダーク"
+  },
+  "ResultPlaceholder": {
+    "message": "変換結果"
+  }
+}

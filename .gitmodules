@@ -1,0 +1,3 @@
+[submodule "src/ebase58shared"]
+	path = src/ebase58shared
+	url = git@github.com:pnnh/ebase58shared.git
