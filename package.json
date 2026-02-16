@@ -7,7 +7,7 @@
     "dev": "vite",
     "build": "tsc && vite build",
     "preview": "vite preview",
-    "tauri": "tauri"
+    "tauri": "tauri dev"
   },
   "dependencies": {
     "@tauri-apps/api": "^2",
@@ -28,7 +28,7 @@
     "react-dom": "^19.1.1",
     "react-router": "^7.7.1"
   },
-  "devDependencies": { 
+  "devDependencies": {
     "@tauri-apps/cli": "^2",
     "@eslint/js": "^9.9.1",
     "@react-router/dev": "^7.7.1",

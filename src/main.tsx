@@ -4,8 +4,8 @@ import {Base58Page} from "@/pages/base58.tsx";
 import {createBrowserRouter} from "react-router";
 import {RouterProvider} from "react-router/dom";
 import {NotFoundPage} from "@/pages/notFound.tsx";
-import {defaultLanguage, getLangDefault, langEn, localText} from "@/ebase58shared/utils/language.ts";
-import {getStorage} from "@/ebase58shared/utils/storage.ts";
+import {defaultLanguage, getLangDefault, langEn, localText} from "@/utils/language.ts";
+import {getStorage} from "@/utils/storage.ts";
 import {LanguageKey} from "@/layout/language.tsx";
 
 let router = createBrowserRouter([

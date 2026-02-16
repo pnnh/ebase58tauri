@@ -4,11 +4,11 @@ import styles from './language.module.scss';
 
 import * as React from 'react';
 import MenuItem from '@mui/material/MenuItem';
-import {defaultLanguage, getLangDefault, getLangInfo, langEn, supportedLanguages} from "@/ebase58shared/utils/language.ts";
+import {defaultLanguage, getLangDefault, getLangInfo, langEn, supportedLanguages} from "@/utils/language.ts";
 import {atom, useAtom} from 'jotai'
 import LanguageIcon from '@mui/icons-material/Language';
 import {atomWithStorage} from "jotai/utils"
-import {StyledMenu} from "@/ebase58shared/components/dropmenu.tsx";
+import {StyledMenu} from "@/components/dropmenu.tsx";
 
 export const LanguageKey = 'WELanguage'
 

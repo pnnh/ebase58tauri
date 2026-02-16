@@ -2,13 +2,13 @@
 
 import {createTheme} from '@mui/material/styles';
 import styles from './theme.module.scss'
-import {getStorage, setStorage} from "@/ebase58shared/utils/storage";
+import {getStorage, setStorage} from "@/utils/storage";
 import {atom, useAtom} from 'jotai'
 import {atomWithStorage} from "jotai/utils";
 import {useState} from "react";
-import {StyledMenu} from "@/ebase58shared/components/dropmenu.tsx";
+import {StyledMenu} from "@/components/dropmenu.tsx";
 import MenuItem from "@mui/material/MenuItem";
-import {localText} from "@/ebase58shared/utils/language.ts";
+import {localText} from "@/utils/language.ts";
 import {globalLanguageAtom} from "@/layout/language.tsx";
 import ContrastIcon from '@mui/icons-material/Contrast';
 
