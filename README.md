@@ -1,12 +1,8 @@
-# Tauri + React + Typescript
+# 说明
 
-This template should help get you started developing with Tauri, React and Typescript in Vite.
+基于Tauri + React + Typescript开发的实用小工具集合，包含Base58系列编解码工具
 
-## Recommended IDE Setup
-
-- [VS Code](https://code.visualstudio.com/) + [Tauri](https://marketplace.visualstudio.com/items?itemName=tauri-apps.tauri-vscode) + [rust-analyzer](https://marketplace.visualstudio.com/items?itemName=rust-lang.rust-analyzer)
-
-
+## 命令说明
 
 Template created! To get started run:
   cd ebase58
