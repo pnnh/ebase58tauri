@@ -6,9 +6,11 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
   pages: write
   id-token: write
+  contents: write   # Required for tagging and releasing
+  packages: write  # Required for pushing to GHCR
+  pull-requests: read  # Required for label-based overrides
 
 concurrency:
   group: "pages"
