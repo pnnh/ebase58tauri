@@ -8,9 +8,7 @@ on:
 permissions:
   pages: write
   id-token: write
-  contents: write   # Required for tagging and releasing
-  packages: write  # Required for pushing to GHCR
-  pull-requests: read  # Required for label-based overrides
+  contents: read
 
 concurrency:
   group: "pages"
@@ -38,15 +36,29 @@ jobs:
       - name: Build
         run: npm run build
 
-      - name: Check build output
+      - name: Verify dist exists and has files
         run: |
-         if [ ! -d "dist" ]; then
-           echo "Error: dist directory not found after build!"
-           ls -la
-           exit 1
-         fi
-         echo "dist exists, size:"
-         du -sh dist
+          pwd
+          ls -la
+          if [ ! -d "dist" ]; then
+          echo "CRITICAL: dist directory not found after build!"
+          exit 1
+          fi
+          if [ -z "$(ls -A dist)" ]; then
+          echo "CRITICAL: dist directory is empty!"
+          exit 1
+          fi
+          echo "dist contents:"
+          ls -la dist
+          du -sh dist
+
+      - name: Setup Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: './dist'    # 确认这里是正确的相对路径
 
   deploy:
     needs: build
@@ -58,11 +70,6 @@ jobs:
     steps:
       - name: Setup Pages
         uses: actions/configure-pages@v5
-
-      - name: Upload artifact
-        uses: actions/upload-pages-artifact@v3
-        with:
-          path: './dist'
 
       - name: Deploy to GitHub Pages
         id: deployment
