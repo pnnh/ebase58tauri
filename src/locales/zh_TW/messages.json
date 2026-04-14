@@ -1,44 +1,188 @@
 {
   "AppName": {
-    "message": "eBase58 - Base58 編碼和解碼工具"
+    "message": "basex — Base 編解碼工具集"
   },
   "AppShortName": {
-    "message": "eBase58"
+    "message": "basex"
   },
   "AppDescription": {
-    "message": "Base58 編碼工具可以將字串轉換為 Base58 編碼格式，常用於區塊鏈地址等場景。"
+    "message": "在瀏覽器中完成 Base32、Base64、Base58、十六進位等編解碼，資料不上傳伺服器。"
   },
-  "ConvertButton": {
-    "message": "轉換為 Base58"
+  "NavBase58": {
+    "message": "Base58"
   },
-  "ClearButton": {
-    "message": "清空內容"
+  "NavBase64": {
+    "message": "Base64"
   },
-  "CopyButton": {
-    "message": "拷貝內容"
+  "NavBase32": {
+    "message": "Base32"
   },
-  "ConvertFailed": {
-    "message": "轉換失敗"
+  "NavHex": {
+    "message": "十六進位"
   },
-  "InputPlaceholder": {
-    "message": "請輸入文字"
+  "ToolBase58Title": {
+    "message": "Base58"
   },
-  "AutoTheme": {
-    "message": "自動"
+  "ToolBase58Desc": {
+    "message": "Bitcoin-style Base58 and variants (XRP, Monero, Flickr, Base58Check with SHA-256)."
   },
-  "LightTheme": {
-    "message": "淺色"
+  "ToolBase64Title": {
+    "message": "Base64"
   },
-  "DarkTheme": {
-    "message": "深色"
+  "ToolBase64Desc": {
+    "message": "RFC 4648 Base64 and URL-safe forms, with or without padding."
   },
-  "ResultPlaceholder": {
-    "message": "轉換結果"
+  "ToolBase32Title": {
+    "message": "Base32"
+  },
+  "ToolBase32Desc": {
+    "message": "RFC 4648 Base32, hex alphabet, Crockford, padded or not."
+  },
+  "ToolHexTitle": {
+    "message": "十六進位（Base16）"
+  },
+  "ToolHexDesc": {
+    "message": "小寫 hex 或 RFC 4648 大寫 Base16。"
+  },
+  "EncodeButton": {
+    "message": "編碼"
   },
   "DecodeButton": {
-    "message": "解碼 Base58"
+    "message": "解碼"
   },
-  "InvalidBase58": {
-    "message": "無效的 Base58 字串"
+  "ClearButton": {
+    "message": "清除"
+  },
+  "CopyButton": {
+    "message": "複製"
+  },
+  "CopySuccess": {
+    "message": "已複製"
+  },
+  "CopyFailed": {
+    "message": "複製失敗"
+  },
+  "ConvertFailed": {
+    "message": "編碼失敗"
+  },
+  "InputPlaceholder": {
+    "message": "請輸入文字或編碼字串"
+  },
+  "InputPlaceholderHex": {
+    "message": "十六進位位元組（可含空白，可帶 0x 前綴）"
+  },
+  "InputModeLabel": {
+    "message": "編碼來源"
+  },
+  "InputModeText": {
+    "message": "文字（UTF-8）"
+  },
+  "InputModeHex": {
+    "message": "十六進位位元組"
+  },
+  "InputModeFile": {
+    "message": "檔案"
+  },
+  "OutputModeLabel": {
+    "message": "解碼為"
+  },
+  "OutputModeText": {
+    "message": "文字（UTF-8）"
+  },
+  "OutputModeHex": {
+    "message": "十六進位"
+  },
+  "ChooseFileButton": {
+    "message": "選擇檔案"
+  },
+  "NoFileChosen": {
+    "message": "未選擇檔案"
+  },
+  "ErrorEmptyFile": {
+    "message": "請選擇檔案或切換輸入方式"
+  },
+  "ErrorFileTooLarge": {
+    "message": "檔案過大（最大 2 MB）"
+  },
+  "ErrorFileRead": {
+    "message": "無法讀取檔案"
+  },
+  "ErrorOddHexLength": {
+    "message": "十六進位長度須為偶數"
+  },
+  "ErrorInvalidHex": {
+    "message": "無效的十六進位"
+  },
+  "ErrorInvalidUtf8Output": {
+    "message": "解碼結果不是合法 UTF-8，請將解碼輸出改為「十六進位」"
+  },
+  "InvalidCodedString": {
+    "message": "無效的編碼字串"
+  },
+  "ResultPlaceholder": {
+    "message": "結果"
+  },
+  "SwapInputOutput": {
+    "message": "交換輸入與輸出"
+  },
+  "HistorySectionTitle": {
+    "message": "編碼歷史"
+  },
+  "HistoryClearAll": {
+    "message": "清空全部"
+  },
+  "HistoryEmpty": {
+    "message": "暫無歷史。成功編碼或解碼的結果會顯示在這裡。"
+  },
+  "HistoryClickExpand": {
+    "message": "點擊展開"
+  },
+  "FlavorB58Default": {
+    "message": "default"
+  },
+  "FlavorB58Xrp": {
+    "message": "xrp"
+  },
+  "FlavorB58Xmr": {
+    "message": "xmr"
+  },
+  "FlavorB58Flickr": {
+    "message": "flickr"
+  },
+  "FlavorB58Check": {
+    "message": "check"
+  },
+  "FlavorB64Default": {
+    "message": "base64 (padded)"
+  },
+  "FlavorB64Nopad": {
+    "message": "base64 (no pad)"
+  },
+  "FlavorB64Url": {
+    "message": "base64url (padded)"
+  },
+  "FlavorB64UrlNopad": {
+    "message": "base64url (no pad)"
+  },
+  "FlavorB32Default": {
+    "message": "base32 (padded)"
+  },
+  "FlavorB32Nopad": {
+    "message": "base32 (no pad)"
+  },
+  "FlavorB32Hex": {
+    "message": "base32hex (padded)"
+  },
+  "FlavorB32HexNopad": {
+    "message": "base32hex (no pad)"
+  },
+  "FlavorB32Crockford": {
+    "message": "Crockford"
+  },
+  "FlavorHexLower": {
+    "message": "hex (lowercase)"
+  },
+  "FlavorHexBase16": {
+    "message": "Base16 (uppercase)"
   }
 }

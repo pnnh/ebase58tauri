@@ -1,44 +1,188 @@
 {
   "AppName": {
-    "message": "eBase58 - Base58 encoding and decoding tool"
+    "message": "basex — Base encoding toolkit"
   },
   "AppShortName": {
-    "message": "eBase58"
+    "message": "basex"
   },
   "AppDescription": {
-    "message": "The Base58 encoding tool can convert strings to Base58 encoding format, commonly used in blockchain addresses and other scenarios."
+    "message": "Encode and decode Base32, Base64, Base58, hex, and more in the browser. No uploads to a server."
   },
-  "ConvertButton": {
-    "message": "Convert to Base58"
+  "NavBase58": {
+    "message": "Base58"
   },
-  "ClearButton": {
-    "message": "Clear Content"
+  "NavBase64": {
+    "message": "Base64"
   },
-  "CopyButton": {
-    "message": "Copy Content"
+  "NavBase32": {
+    "message": "Base32"
   },
-  "ConvertFailed": {
-    "message": "Conversion failed"
+  "NavHex": {
+    "message": "Hex"
   },
-  "InputPlaceholder": {
-    "message": "Please input text"
+  "ToolBase58Title": {
+    "message": "Base58"
   },
-  "AutoTheme": {
-    "message": "Auto"
+  "ToolBase58Desc": {
+    "message": "Bitcoin-style Base58 and variants (XRP, Monero, Flickr, Base58Check with SHA-256)."
   },
-  "LightTheme": {
-    "message": "Light"
+  "ToolBase64Title": {
+    "message": "Base64"
   },
-  "DarkTheme": {
-    "message": "Dark"
+  "ToolBase64Desc": {
+    "message": "RFC 4648 Base64 and URL-safe forms, with or without padding."
   },
-  "ResultPlaceholder": {
-    "message": "Conversion Result"
+  "ToolBase32Title": {
+    "message": "Base32"
+  },
+  "ToolBase32Desc": {
+    "message": "RFC 4648 Base32, hex alphabet, Crockford, padded or not."
+  },
+  "ToolHexTitle": {
+    "message": "Hex (Base16)"
+  },
+  "ToolHexDesc": {
+    "message": "Lowercase hex or uppercase RFC 4648 Base16."
+  },
+  "EncodeButton": {
+    "message": "Encode"
   },
   "DecodeButton": {
-    "message": "Decode Base58"
+    "message": "Decode"
   },
-  "InvalidBase58": {
-    "message": "Invalid Base58 string"
+  "ClearButton": {
+    "message": "Clear"
+  },
+  "CopyButton": {
+    "message": "Copy"
+  },
+  "CopySuccess": {
+    "message": "Copied"
+  },
+  "CopyFailed": {
+    "message": "Copy failed"
+  },
+  "ConvertFailed": {
+    "message": "Encoding failed"
+  },
+  "InputPlaceholder": {
+    "message": "Input text or encoded string"
+  },
+  "InputPlaceholderHex": {
+    "message": "Hex bytes (optional spaces, 0x prefix allowed)"
+  },
+  "InputModeLabel": {
+    "message": "Encode from"
+  },
+  "InputModeText": {
+    "message": "Text (UTF-8)"
+  },
+  "InputModeHex": {
+    "message": "Hex bytes"
+  },
+  "InputModeFile": {
+    "message": "File"
+  },
+  "OutputModeLabel": {
+    "message": "Decode to"
+  },
+  "OutputModeText": {
+    "message": "Text (UTF-8)"
+  },
+  "OutputModeHex": {
+    "message": "Hex"
+  },
+  "ChooseFileButton": {
+    "message": "Choose file"
+  },
+  "NoFileChosen": {
+    "message": "No file selected"
+  },
+  "ErrorEmptyFile": {
+    "message": "Choose a file or switch input mode"
+  },
+  "ErrorFileTooLarge": {
+    "message": "File is too large (max 2 MB)"
+  },
+  "ErrorFileRead": {
+    "message": "Could not read file"
+  },
+  "ErrorOddHexLength": {
+    "message": "Hex length must be even"
+  },
+  "ErrorInvalidHex": {
+    "message": "Invalid hex"
+  },
+  "ErrorInvalidUtf8Output": {
+    "message": "Decoded bytes are not valid UTF-8; choose “Hex” as decode output"
+  },
+  "InvalidCodedString": {
+    "message": "Invalid encoded string"
+  },
+  "ResultPlaceholder": {
+    "message": "Result"
+  },
+  "SwapInputOutput": {
+    "message": "Swap input and output"
+  },
+  "HistorySectionTitle": {
+    "message": "History"
+  },
+  "HistoryClearAll": {
+    "message": "Clear all"
+  },
+  "HistoryEmpty": {
+    "message": "No history yet. Successful encode/decode results appear here."
+  },
+  "HistoryClickExpand": {
+    "message": "Click to expand"
+  },
+  "FlavorB58Default": {
+    "message": "default"
+  },
+  "FlavorB58Xrp": {
+    "message": "xrp"
+  },
+  "FlavorB58Xmr": {
+    "message": "xmr"
+  },
+  "FlavorB58Flickr": {
+    "message": "flickr"
+  },
+  "FlavorB58Check": {
+    "message": "check"
+  },
+  "FlavorB64Default": {
+    "message": "base64 (padded)"
+  },
+  "FlavorB64Nopad": {
+    "message": "base64 (no pad)"
+  },
+  "FlavorB64Url": {
+    "message": "base64url (padded)"
+  },
+  "FlavorB64UrlNopad": {
+    "message": "base64url (no pad)"
+  },
+  "FlavorB32Default": {
+    "message": "base32 (padded)"
+  },
+  "FlavorB32Nopad": {
+    "message": "base32 (no pad)"
+  },
+  "FlavorB32Hex": {
+    "message": "base32hex (padded)"
+  },
+  "FlavorB32HexNopad": {
+    "message": "base32hex (no pad)"
+  },
+  "FlavorB32Crockford": {
+    "message": "Crockford"
+  },
+  "FlavorHexLower": {
+    "message": "hex (lowercase)"
+  },
+  "FlavorHexBase16": {
+    "message": "Base16 (uppercase)"
   }
 }

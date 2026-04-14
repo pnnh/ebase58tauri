@@ -1,0 +1,189 @@
+@use '@/layout/styles/theme' as *;
+
+.codecTool {
+  margin-bottom: 1rem;
+
+  .productTitle {
+    font-size: 1.2rem;
+    font-weight: 500;
+    margin: 1rem 0;
+    text-align: center;
+  }
+
+  .description {
+    font-size: 0.95rem;
+    color: #888;
+    margin: 0 1rem 1rem;
+    line-height: 1.4;
+  }
+
+  .textContainer {
+    margin: 1rem 0 1rem 0;
+    background-color: $backgroundColor;
+    color: $textColor;
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+
+    textarea {
+      width: calc(100% - 4rem);
+      min-height: 8rem;
+      padding: 1rem;
+      font-size: 1rem;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+      resize: vertical;
+      background-color: $backgroundColor;
+      color: $textColor;
+      outline: none;
+    }
+  }
+
+  .modeRow {
+    margin: 0.5rem 1rem;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .modeLabel {
+    font-size: 0.9rem;
+    color: $textColor;
+    margin-right: 0.25rem;
+  }
+
+  .fileRow {
+    margin: 0 1rem 0.5rem;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.9rem;
+  }
+
+  .flavorContainer {
+    margin: 1rem 0 1rem 1rem;
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .actionContainer {
+    margin: 1rem 0 1rem 1rem;
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .errorContainer {
+    padding: 0 1rem;
+    color: red;
+    font-size: 1rem;
+    font-style: italic;
+    background-color: $backgroundColor;
+  }
+
+  .resultContainer {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: $backgroundColor;
+    color: $textColor;
+  }
+
+  .historySection {
+    margin: 1.5rem 1rem 2rem;
+    padding-top: 1rem;
+    border-top: 1px solid #ddd;
+  }
+
+  .historyHeader {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    margin-bottom: 0.75rem;
+  }
+
+  .historyTitle {
+    font-size: 1rem;
+    font-weight: 500;
+    margin: 0;
+    color: $textColor;
+  }
+
+  .historyEmpty {
+    font-size: 0.9rem;
+    color: #888;
+    margin: 0;
+  }
+
+  .historyList {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .historyItem {
+    margin-bottom: 0.75rem;
+    border: 1px solid #e0e0e0;
+    border-radius: 6px;
+    padding: 0.5rem 0.5rem 0.5rem 0.65rem;
+    background: $backgroundColor;
+  }
+
+  .historyRow {
+    display: flex;
+    flex-direction: row;
+    align-items: flex-start;
+    gap: 0.35rem;
+  }
+
+  .historyMain {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .historyMeta {
+    font-size: 0.72rem;
+    line-height: 1.35;
+    color: #888;
+    margin-bottom: 0.35rem;
+    word-break: break-word;
+  }
+
+  .historyBodyStatic {
+    width: 100%;
+  }
+
+  .historyBodyExpandable {
+    width: 100%;
+    cursor: pointer;
+    border-radius: 4px;
+    outline: none;
+
+    &:focus-visible {
+      box-shadow: 0 0 0 2px rgba(25, 118, 210, 0.35);
+    }
+  }
+
+  .historyBodyText {
+    display: block;
+    word-break: break-all;
+    white-space: pre-wrap;
+    font-size: 0.85rem;
+    line-height: 1.4;
+  }
+
+  .historyExpandHint {
+    display: block;
+    font-size: 0.72rem;
+    color: #1976d2;
+    margin-top: 0.25rem;
+  }
+}

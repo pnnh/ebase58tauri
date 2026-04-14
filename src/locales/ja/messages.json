@@ -1,44 +1,188 @@
 {
   "AppName": {
-    "message": "eBase58 - Base58エンコードおよびデコードツール"
+    "message": "basex — Baseエンコードツール"
   },
   "AppShortName": {
-    "message": "eBase58"
+    "message": "basex"
   },
   "AppDescription": {
-    "message": "Base58エンコードツールは、文字列をBase58エンコード形式に変換できます。これは主にブロックチェーンアドレスやその他のシナリオで使用されます。"
+    "message": "Base32、Base64、Base58、Hex をブラウザ上でエンコード/デコード。サーバーへのアップロードは不要です。"
   },
-  "ConvertButton": {
-    "message": "Base58に変換"
+  "NavBase58": {
+    "message": "Base58"
   },
-  "ClearButton": {
-    "message": "内容をクリア"
+  "NavBase64": {
+    "message": "Base64"
   },
-  "CopyButton": {
-    "message": "内容をコピー"
+  "NavBase32": {
+    "message": "Base32"
   },
-  "ConvertFailed": {
-    "message": "変換に失敗しました"
+  "NavHex": {
+    "message": "Hex"
   },
-  "InputPlaceholder": {
-    "message": "テキストを入力してください"
+  "ToolBase58Title": {
+    "message": "Base58"
   },
-  "AutoTheme": {
-    "message": "自動"
+  "ToolBase58Desc": {
+    "message": "Bitcoin-style Base58 and variants (XRP, Monero, Flickr, Base58Check with SHA-256)."
   },
-  "LightTheme": {
-    "message": "ライト"
+  "ToolBase64Title": {
+    "message": "Base64"
   },
-  "DarkTheme": {
-    "message": "ダーク"
+  "ToolBase64Desc": {
+    "message": "RFC 4648 Base64 and URL-safe forms, with or without padding."
   },
-  "ResultPlaceholder": {
-    "message": "変換結果"
+  "ToolBase32Title": {
+    "message": "Base32"
+  },
+  "ToolBase32Desc": {
+    "message": "RFC 4648 Base32, hex alphabet, Crockford, padded or not."
+  },
+  "ToolHexTitle": {
+    "message": "Hex (Base16)"
+  },
+  "ToolHexDesc": {
+    "message": "小文字 hex または RFC 4648 の大文字 Base16。"
+  },
+  "EncodeButton": {
+    "message": "エンコード"
   },
   "DecodeButton": {
-    "message": "Base58をデコード"
+    "message": "デコード"
   },
-  "InvalidBase58": {
-    "message": "無効なBase58文字列"
+  "ClearButton": {
+    "message": "クリア"
+  },
+  "CopyButton": {
+    "message": "コピー"
+  },
+  "CopySuccess": {
+    "message": "コピーしました"
+  },
+  "CopyFailed": {
+    "message": "コピーに失敗しました"
+  },
+  "ConvertFailed": {
+    "message": "エンコードに失敗しました"
+  },
+  "InputPlaceholder": {
+    "message": "テキストまたはエンコード文字列を入力"
+  },
+  "InputPlaceholderHex": {
+    "message": "Hex バイト（空白可、0x プレフィックス可）"
+  },
+  "InputModeLabel": {
+    "message": "エンコード元"
+  },
+  "InputModeText": {
+    "message": "テキスト (UTF-8)"
+  },
+  "InputModeHex": {
+    "message": "Hex バイト"
+  },
+  "InputModeFile": {
+    "message": "ファイル"
+  },
+  "OutputModeLabel": {
+    "message": "デコード先"
+  },
+  "OutputModeText": {
+    "message": "テキスト (UTF-8)"
+  },
+  "OutputModeHex": {
+    "message": "Hex"
+  },
+  "ChooseFileButton": {
+    "message": "ファイルを選択"
+  },
+  "NoFileChosen": {
+    "message": "ファイル未選択"
+  },
+  "ErrorEmptyFile": {
+    "message": "ファイルを選択するか入力モードを変更してください"
+  },
+  "ErrorFileTooLarge": {
+    "message": "ファイルが大きすぎます（最大 2 MB）"
+  },
+  "ErrorFileRead": {
+    "message": "ファイルを読み込めませんでした"
+  },
+  "ErrorOddHexLength": {
+    "message": "Hex の長さは偶数である必要があります"
+  },
+  "ErrorInvalidHex": {
+    "message": "無効な Hex"
+  },
+  "ErrorInvalidUtf8Output": {
+    "message": "デコード結果は有効な UTF-8 ではありません。出力を Hex にしてください"
+  },
+  "InvalidCodedString": {
+    "message": "無効なエンコード文字列"
+  },
+  "ResultPlaceholder": {
+    "message": "結果"
+  },
+  "SwapInputOutput": {
+    "message": "入力と出力を入れ替え"
+  },
+  "HistorySectionTitle": {
+    "message": "履歴"
+  },
+  "HistoryClearAll": {
+    "message": "すべてクリア"
+  },
+  "HistoryEmpty": {
+    "message": "履歴はまだありません。成功した結果がここに表示されます。"
+  },
+  "HistoryClickExpand": {
+    "message": "クリックして展開"
+  },
+  "FlavorB58Default": {
+    "message": "default"
+  },
+  "FlavorB58Xrp": {
+    "message": "xrp"
+  },
+  "FlavorB58Xmr": {
+    "message": "xmr"
+  },
+  "FlavorB58Flickr": {
+    "message": "flickr"
+  },
+  "FlavorB58Check": {
+    "message": "check"
+  },
+  "FlavorB64Default": {
+    "message": "base64 (padded)"
+  },
+  "FlavorB64Nopad": {
+    "message": "base64 (no pad)"
+  },
+  "FlavorB64Url": {
+    "message": "base64url (padded)"
+  },
+  "FlavorB64UrlNopad": {
+    "message": "base64url (no pad)"
+  },
+  "FlavorB32Default": {
+    "message": "base32 (padded)"
+  },
+  "FlavorB32Nopad": {
+    "message": "base32 (no pad)"
+  },
+  "FlavorB32Hex": {
+    "message": "base32hex (padded)"
+  },
+  "FlavorB32HexNopad": {
+    "message": "base32hex (no pad)"
+  },
+  "FlavorB32Crockford": {
+    "message": "Crockford"
+  },
+  "FlavorHexLower": {
+    "message": "hex (lowercase)"
+  },
+  "FlavorHexBase16": {
+    "message": "Base16 (uppercase)"
   }
 }

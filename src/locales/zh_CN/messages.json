@@ -1,44 +1,188 @@
 {
   "AppName": {
-    "message": "eBase58 - Base58 编码和解码工具"
+    "message": "basex — Base 编解码工具集"
   },
   "AppShortName": {
-    "message": "eBase58"
+    "message": "basex"
   },
   "AppDescription": {
-    "message": "Base58编码工具可以将字符串转换为 Base58 编码格式，常用于区块链地址等场景。"
+    "message": "在浏览器中完成 Base32、Base64、Base58、十六进制等编解码，数据不上传服务器。"
   },
-  "ConvertButton": {
-    "message": "转换为Base58"
+  "NavBase58": {
+    "message": "Base58"
   },
-  "ClearButton": {
-    "message": "清空内容"
+  "NavBase64": {
+    "message": "Base64"
   },
-  "CopyButton": {
-    "message": "拷贝内容"
+  "NavBase32": {
+    "message": "Base32"
   },
-  "ConvertFailed": {
-    "message": "转换失败"
+  "NavHex": {
+    "message": "十六进制"
   },
-  "InputPlaceholder": {
-    "message": "请输入文本"
+  "ToolBase58Title": {
+    "message": "Base58"
   },
-  "AutoTheme": {
-    "message": "自动"
+  "ToolBase58Desc": {
+    "message": "类比特币 Base58 及变种（XRP、Monero、Flickr、Base58Check + SHA-256）。"
   },
-  "LightTheme": {
-    "message": "浅色"
+  "ToolBase64Title": {
+    "message": "Base64"
   },
-  "DarkTheme": {
-    "message": "深色"
+  "ToolBase64Desc": {
+    "message": "RFC 4648 Base64 与 URL 安全形式，可选 padding。"
   },
-  "ResultPlaceholder": {
-    "message": "转换结果"
+  "ToolBase32Title": {
+    "message": "Base32"
+  },
+  "ToolBase32Desc": {
+    "message": "RFC 4648 Base32、hex 字母表、Crockford，有/无 padding。"
+  },
+  "ToolHexTitle": {
+    "message": "十六进制（Base16）"
+  },
+  "ToolHexDesc": {
+    "message": "小写 hex 或 RFC 4648 大写 Base16。"
+  },
+  "EncodeButton": {
+    "message": "编码"
   },
   "DecodeButton": {
-    "message": "解码Base58"
+    "message": "解码"
   },
-  "InvalidBase58": {
-    "message": "无效的Base58字符串"
+  "ClearButton": {
+    "message": "清空"
+  },
+  "CopyButton": {
+    "message": "复制"
+  },
+  "CopySuccess": {
+    "message": "已复制"
+  },
+  "CopyFailed": {
+    "message": "复制失败"
+  },
+  "ConvertFailed": {
+    "message": "编码失败"
+  },
+  "InputPlaceholder": {
+    "message": "请输入文本或编码串"
+  },
+  "InputPlaceholderHex": {
+    "message": "十六进制字节（可含空格，可带 0x 前缀）"
+  },
+  "InputModeLabel": {
+    "message": "编码来源"
+  },
+  "InputModeText": {
+    "message": "文本（UTF-8）"
+  },
+  "InputModeHex": {
+    "message": "十六进制字节"
+  },
+  "InputModeFile": {
+    "message": "文件"
+  },
+  "OutputModeLabel": {
+    "message": "解码为"
+  },
+  "OutputModeText": {
+    "message": "文本（UTF-8）"
+  },
+  "OutputModeHex": {
+    "message": "十六进制"
+  },
+  "ChooseFileButton": {
+    "message": "选择文件"
+  },
+  "NoFileChosen": {
+    "message": "未选择文件"
+  },
+  "ErrorEmptyFile": {
+    "message": "请选择文件或切换输入方式"
+  },
+  "ErrorFileTooLarge": {
+    "message": "文件过大（最大 2 MB）"
+  },
+  "ErrorFileRead": {
+    "message": "无法读取文件"
+  },
+  "ErrorOddHexLength": {
+    "message": "十六进制长度须为偶数"
+  },
+  "ErrorInvalidHex": {
+    "message": "无效的十六进制"
+  },
+  "ErrorInvalidUtf8Output": {
+    "message": "解码结果不是合法 UTF-8，请将解码输出改为「十六进制」"
+  },
+  "InvalidCodedString": {
+    "message": "无效的编码串"
+  },
+  "ResultPlaceholder": {
+    "message": "结果"
+  },
+  "SwapInputOutput": {
+    "message": "交换输入与输出"
+  },
+  "HistorySectionTitle": {
+    "message": "编码历史"
+  },
+  "HistoryClearAll": {
+    "message": "清空全部"
+  },
+  "HistoryEmpty": {
+    "message": "暂无历史。成功编码或解码的结果会显示在这里。"
+  },
+  "HistoryClickExpand": {
+    "message": "点击展开"
+  },
+  "FlavorB58Default": {
+    "message": "默认"
+  },
+  "FlavorB58Xrp": {
+    "message": "xrp"
+  },
+  "FlavorB58Xmr": {
+    "message": "xmr"
+  },
+  "FlavorB58Flickr": {
+    "message": "flickr"
+  },
+  "FlavorB58Check": {
+    "message": "check"
+  },
+  "FlavorB64Default": {
+    "message": "base64（有 padding）"
+  },
+  "FlavorB64Nopad": {
+    "message": "base64（无 padding）"
+  },
+  "FlavorB64Url": {
+    "message": "base64url（有 padding）"
+  },
+  "FlavorB64UrlNopad": {
+    "message": "base64url（无 padding）"
+  },
+  "FlavorB32Default": {
+    "message": "base32（有 padding）"
+  },
+  "FlavorB32Nopad": {
+    "message": "base32（无 padding）"
+  },
+  "FlavorB32Hex": {
+    "message": "base32hex（有 padding）"
+  },
+  "FlavorB32HexNopad": {
+    "message": "base32hex（无 padding）"
+  },
+  "FlavorB32Crockford": {
+    "message": "Crockford"
+  },
+  "FlavorHexLower": {
+    "message": "hex（小写）"
+  },
+  "FlavorHexBase16": {
+    "message": "Base16（大写）"
   }
 }
