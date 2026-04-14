@@ -26,6 +26,7 @@ export function Base64Page() {
                     flavors={flavors}
                     defaultFlavor="default"
                     historyStorageKey="base64"
+                    showDecodeImageButton={true}
                     encode={(bytes, flavor) => encodeBytesBase64(bytes, flavor)}
                     decode={(encoded, flavor) => decodeToBytesBase64(encoded, flavor)}
                 />

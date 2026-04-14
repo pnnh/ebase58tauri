@@ -184,5 +184,23 @@
   },
   "FlavorHexBase16": {
     "message": "Base16（大写）"
+  },
+  "DecodeToImageButton": {
+    "message": "解码为图片"
+  },
+  "ErrorUnsupportedImageFormat": {
+    "message": "解码结果不是受支持的图片格式"
+  },
+  "ErrorImageDecodeFailed": {
+    "message": "无法从当前输入解码图片"
+  },
+  "ResultTabText": {
+    "message": "文本"
+  },
+  "ResultTabImage": {
+    "message": "图片"
+  },
+  "ImagePreviewPlaceholder": {
+    "message": "点击“解码为图片”后将在此显示预览"
   }
 }

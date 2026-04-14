@@ -184,5 +184,23 @@
   },
   "FlavorHexBase16": {
     "message": "Base16 (uppercase)"
+  },
+  "DecodeToImageButton": {
+    "message": "Decode to image"
+  },
+  "ErrorUnsupportedImageFormat": {
+    "message": "Decoded data is not a supported image format"
+  },
+  "ErrorImageDecodeFailed": {
+    "message": "Failed to decode image from current input"
+  },
+  "ResultTabText": {
+    "message": "Text"
+  },
+  "ResultTabImage": {
+    "message": "Image"
+  },
+  "ImagePreviewPlaceholder": {
+    "message": "Image preview will appear here after clicking \"Decode to image\""
   }
 }

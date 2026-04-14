@@ -1,6 +1,6 @@
 'use client'
 
-import {useCallback, useRef, useState} from 'react'
+import {useCallback, useEffect, useRef, useState} from 'react'
 import styles from './codecTool.module.scss'
 import {localText} from '@/utils/language.ts'
 import {useAtom} from 'jotai'
@@ -41,12 +41,15 @@ const resultTipsStyle = css({
 })
 const resultTextStyle = css({
     minHeight: '12rem',
+    maxHeight: '22rem',
     borderRadius: '4px',
     padding: '1rem',
     fontSize: '1rem',
     width: 'calc(100% - 4rem)',
     border: '1px solid #ccc',
+    overflowY: 'auto',
     wordBreak: 'break-all',
+    whiteSpace: 'pre-wrap',
 })
 
 export interface CodecFlavorOption {
@@ -65,6 +68,45 @@ export interface CodecToolProps {
     showIoModes?: boolean
     /** localStorage namespace for this tool (e.g. base64, base58). */
     historyStorageKey: string
+    /** Show "decode to image" button (used by Base64 page). */
+    showDecodeImageButton?: boolean
+}
+
+function detectImageMime(bytes: Uint8Array): string | null {
+    if (bytes.length < 4) {
+        return null
+    }
+    if (
+        bytes[0] === 0x89 &&
+        bytes[1] === 0x50 &&
+        bytes[2] === 0x4e &&
+        bytes[3] === 0x47
+    ) {
+        return 'image/png'
+    }
+    if (bytes[0] === 0xff && bytes[1] === 0xd8 && bytes[2] === 0xff) {
+        return 'image/jpeg'
+    }
+    if (bytes[0] === 0x47 && bytes[1] === 0x49 && bytes[2] === 0x46 && bytes[3] === 0x38) {
+        return 'image/gif'
+    }
+    if (
+        bytes.length >= 12 &&
+        bytes[0] === 0x52 &&
+        bytes[1] === 0x49 &&
+        bytes[2] === 0x46 &&
+        bytes[3] === 0x46 &&
+        bytes[8] === 0x57 &&
+        bytes[9] === 0x45 &&
+        bytes[10] === 0x42 &&
+        bytes[11] === 0x50
+    ) {
+        return 'image/webp'
+    }
+    if (bytes[0] === 0x42 && bytes[1] === 0x4d) {
+        return 'image/bmp'
+    }
+    return null
 }
 
 function sourceBytesForEncode(
@@ -131,9 +173,12 @@ export function CodecTool({
     decode,
     showIoModes = true,
     historyStorageKey,
+    showDecodeImageButton = false,
 }: CodecToolProps) {
     const [sourceText, setSourceText] = useState('')
     const [resultText, setResultText] = useState('')
+    const [resultView, setResultView] = useState<'text' | 'image'>('text')
+    const [imagePreviewUrl, setImagePreviewUrl] = useState<string>('')
     const [error, setError] = useState('')
     const [open, setOpen] = useState(false)
     const [message, setMessage] = useState<string>('')
@@ -151,6 +196,14 @@ export function CodecTool({
         loadCodecHistory(historyStorageKey),
     )
     const [expandedIds, setExpandedIds] = useState<Set<string>>(() => new Set())
+
+    useEffect(() => {
+        return () => {
+            if (imagePreviewUrl) {
+                URL.revokeObjectURL(imagePreviewUrl)
+            }
+        }
+    }, [imagePreviewUrl])
 
     const flavorLabelFor = useCallback(
         (value: string) => flavors.find(f => f.value === value)?.label ?? value,
@@ -228,6 +281,7 @@ export function CodecTool({
             }
             const res = encode(bytes, flavor)
             setResultText(res)
+            setResultView('text')
             pushHistory({
                 op: 'encode',
                 flavorLabel: flavorLabelFor(flavor),
@@ -257,6 +311,7 @@ export function CodecTool({
             try {
                 const out = outputStringFromBytes(bytes, outputMode)
                 setResultText(out)
+                setResultView('text')
                 pushHistory({
                     op: 'decode',
                     flavorLabel: flavorLabelFor(flavor),
@@ -269,6 +324,32 @@ export function CodecTool({
             }
         } catch {
             setError(localText(lang, 'InvalidCodedString'))
+        }
+    }
+
+    const decodeAsImage = () => {
+        if (!sourceText.trim()) {
+            setError(localText(lang, 'InputPlaceholder'))
+            return
+        }
+        try {
+            setError('')
+            const bytes = decode(sourceText.trim(), flavor)
+            const mime = detectImageMime(bytes)
+            if (!mime) {
+                setError(localText(lang, 'ErrorUnsupportedImageFormat'))
+                return
+            }
+            const safeBytes = Uint8Array.from(bytes)
+            const blob = new Blob([safeBytes], {type: mime})
+            const imageUrl = URL.createObjectURL(blob)
+            if (imagePreviewUrl) {
+                URL.revokeObjectURL(imagePreviewUrl)
+            }
+            setImagePreviewUrl(imageUrl)
+            setResultView('image')
+        } catch {
+            setError(localText(lang, 'ErrorImageDecodeFailed'))
         }
     }
 
@@ -414,12 +495,22 @@ export function CodecTool({
                 <Button variant="contained" size="small" onClick={runDecode}>
                     {localText(lang, 'DecodeButton')}
                 </Button>
+                {showDecodeImageButton ? (
+                    <Button variant="contained" size="small" onClick={decodeAsImage}>
+                        {localText(lang, 'DecodeToImageButton')}
+                    </Button>
+                ) : null}
                 <Button
                     variant="contained"
                     size="small"
                     onClick={() => {
                         setSourceText('')
                         setResultText('')
+                        setResultView('text')
+                        if (imagePreviewUrl) {
+                            URL.revokeObjectURL(imagePreviewUrl)
+                        }
+                        setImagePreviewUrl('')
                         setFileBytes(null)
                         setFileName('')
                         setError('')
@@ -433,6 +524,7 @@ export function CodecTool({
                             size="small"
                             color="primary"
                             aria-label={localText(lang, 'SwapInputOutput')}
+                            disabled={showDecodeImageButton && resultView === 'image'}
                             onClick={() => {
                                 const prevIn = sourceText
                                 const prevOut = resultText
@@ -447,12 +539,48 @@ export function CodecTool({
                 </Tooltip>
             </div>
             <div className={styles.errorContainer}>{error ? <div>{error}</div> : null}</div>
-            <div className={styles.resultContainer}>
-                <div className={resultTextStyle}>
-                    {resultText || (
-                        <div className={resultTipsStyle}>{localText(lang, 'ResultPlaceholder')}</div>
-                    )}
+            {showDecodeImageButton ? (
+                <div className={styles.resultTabs}>
+                    <button
+                        type="button"
+                        className={
+                            resultView === 'text'
+                                ? `${styles.resultTab} ${styles.resultTabActive}`
+                                : styles.resultTab
+                        }
+                        onClick={() => setResultView('text')}
+                    >
+                        {localText(lang, 'ResultTabText')}
+                    </button>
+                    <button
+                        type="button"
+                        className={
+                            resultView === 'image'
+                                ? `${styles.resultTab} ${styles.resultTabActive}`
+                                : styles.resultTab
+                        }
+                        onClick={() => setResultView('image')}
+                    >
+                        {localText(lang, 'ResultTabImage')}
+                    </button>
                 </div>
+            ) : null}
+            <div className={styles.resultContainer}>
+                {showDecodeImageButton && resultView === 'image' ? (
+                    <div className={styles.imagePreviewBox}>
+                        {imagePreviewUrl ? (
+                            <img src={imagePreviewUrl} alt={localText(lang, 'ResultTabImage')} />
+                        ) : (
+                            <div className={resultTipsStyle}>{localText(lang, 'ImagePreviewPlaceholder')}</div>
+                        )}
+                    </div>
+                ) : (
+                    <div className={resultTextStyle}>
+                        {resultText || (
+                            <div className={resultTipsStyle}>{localText(lang, 'ResultPlaceholder')}</div>
+                        )}
+                    </div>
+                )}
             </div>
             <div className={resultActionContainer}>
                 <Tooltip
