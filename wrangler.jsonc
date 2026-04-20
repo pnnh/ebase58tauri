@@ -4,7 +4,7 @@
  */
 {
 	"$schema": "node_modules/wrangler/config-schema.json",
-	"name": "blogpages",
+	"name": "basex",
 	"compatibility_date": "2026-04-01",
 	"assets": {
 		"directory": "./dist", 
